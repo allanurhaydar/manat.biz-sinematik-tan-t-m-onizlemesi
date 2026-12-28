@@ -28,7 +28,7 @@ function setStill(v) {
   // stay in the same scene when the layout changes
   const old = scenes.findLast(s => scrollY >= s.y0 - 2), id = old && old.el.id;
   still = v; root.classList.toggle('still', v); motionLabel();
-  if (v) $$('.beat,.horse,.phone,.world').forEach(e => e.removeAttribute('style'));
+  if (v) $$('.beat,.horse,.phone,.world,.half,.half figcaption').forEach(e => { e.removeAttribute("style"); e._v = undefined; });
   measure(); if (id && scrollY > 10) { document.getElementById(id).scrollIntoView(); }
   cur = scrollY; lastKey = ''; wake();
 }
@@ -37,16 +37,17 @@ reduce.addEventListener('change', () => setStill(reduce.matches));
 
 // ---- timeline ------------------------------------------------------------------
 // Every keyframe is [scene, progress 0..1 within the scene, value]
+const MEET = [0, 2.9, 4];
 const HUB = {hasyl: [-4, 0, -4], app: [4, 0, -8], you: [0, 0, 4]};
 const K = {
   pos: [[0,0,[0,1.25,7.2]],[0,1,[0,1.5,5.4]],[1,.45,[1.7,2.3,4.3]],[1,1,[0,1.75,5]],[2,.35,[-2.9,1.35,6.1]],[2,1,[4.3,1.9,5.6]],[3,.32,[8.6,3.6,8.6]],[3,.6,[5.2,2.2,4.6]],[3,.8,[.5,.35,.9]],[3,1,[.02,.9,.05]],[4,.2,[.02,3,.05]],[4,.5,[0,3.4,15]],[4,1,[0,3.4,15]],[5,.12,[0,1.5,9]],[5,.34,[0,1.8,9.5]],[5,.62,[0,5.2,17]],[5,1,[0,6.2,20]],[6,.55,[0,2.5,13]],[7,1,[0,2.2,12]]],
   tgt: [[0,0,[0,1.55,0]],[0,1,[0,1.8,0]],[1,1,[0,1.8,0]],[2,.35,[0,1.05,0]],[2,1,[0,1.25,0]],[3,.32,[0,3.5,0]],[3,.6,[0,4.4,0]],[3,.8,[0,8,0]],[3,1,[0,9,0]],[4,.2,[0,11,0]],[4,.5,[0,1.4,-4]],[4,1,[0,1.4,-4]],[5,.12,[0,1.9,-2]],[5,.34,[0,2,-2]],[5,.62,[0,1.3,-8]],[5,1,[0,1.3,-8]],[6,.55,[0,2.6,-6]],[7,1,[0,3.2,-6]]],
   up: [[3,.6,[0,1,0]],[3,.82,[0,.4,-1]],[3,1,[0,.05,-1]],[4,.3,[0,.05,-1]],[4,.31,[0,1,0]]],
-  light: [[0,0,[0,1.75,0]],[2,0,[0,1.9,0]],[2,.4,[0,1.35,0]],[3,.04,[0,1.35,0]],[3,.12,[0,.3,0]],[3,.58,[0,8.8,0]],[4,.3,[0,8.8,0]],[4,.31,[0,1.2,4]],[5,1,[0,1.2,4]],[6,.55,[0,2.5,4]],[7,.5,[0,3.2,-2]],[7,1,[0,4.6,-6]]],
-  I: [[0,0,1],[0,1,1.1],[1,1,1.25],[2,.35,2.1],[2,1,2.1],[3,.1,1.2],[3,1,1.5],[4,.3,1.5],[4,.31,.5],[5,.2,.5],[5,.8,.9],[6,0,.55],[6,1,.7],[7,.5,1.2],[7,1,1.6]],
+  light: [[0,0,[0,1.75,0]],[2,0,[0,1.9,0]],[2,.4,[0,1.35,0]],[3,.04,[0,1.35,0]],[3,.12,[0,.3,0]],[3,.58,[0,8.8,0]],[4,.3,[0,8.8,0]],[4,.31,MEET],[4,.75,MEET],[4,.9,[0,1.2,4]],[5,1,[0,1.2,4]],[6,.55,[0,2.5,4]],[7,.5,[0,3.2,-2]],[7,1,[0,4.6,-6]]],
+  I: [[0,0,1],[0,1,1.1],[1,1,1.25],[2,.35,2.1],[2,1,2.1],[3,.1,1.2],[3,1,1.5],[4,.3,1.5],[4,.31,1.5],[4,.75,1.7],[4,.9,.5],[5,.2,.5],[5,.8,.9],[6,0,.55],[6,1,.7],[7,.5,1.2],[7,1,1.6]],
   draw: [[0,.45,0],[1,.72,1]], m2: [[1,.82,0],[2,.36,1]], m3: [[2,.9,0],[3,.6,1]], m4: [[4,.3,0],[4,.301,1]],
   people: [[2,.12,0],[2,.36,1],[2,.92,1],[3,.12,0]], thread: [[1,0,1],[1,.8,1],[2,.12,0]], frame: [[2,1,0],[3,.05,1],[4,.3,1],[4,.301,0]], build: [[3,0,0],[3,.6,1.02]],
-  eco: [[4,.3,0],[4,.301,1]], grow: [[4,.88,.2],[5,.3,.3],[5,.7,1]], arc: [[5,.26,0],[5,.72,1]], dawn: [[4,.3,0],[4,.301,.5],[5,.1,.5],[5,.9,1],[7,.4,.8],[7,1,1]],
+  eco: [[4,.3,0],[4,.301,1]], grow: [[4,.4,.12],[4,.88,.2],[5,.3,.3],[5,.7,1]], arc: [[5,.26,0],[5,.72,1]], dawn: [[4,.3,0],[4,.301,.5],[5,.1,.5],[5,.9,1],[7,.4,.8],[7,1,1]],
   halo: [[0,0,2.6],[1,.4,1.7],[2,.3,2.4],[3,.6,2.4],[4,.31,2],[6,0,2.2],[7,1,5]],
   shift: [[0,0,[0,.24]],[0,.8,[0,.2]],[1,.2,[.42,0]],[1,.86,[.42,0]],[2,.2,[0,-.26]],[2,.95,[0,-.26]],[3,.16,[-.44,-.05]],[3,.55,[-.44,-.05]],[3,.78,[0,0]],[4,.4,[0,0]],[5,0,[0,-.1]],[5,.34,[0,-.08]],[5,.62,[0,-.2]],[5,1,[0,-.12]],[6,.4,[.45,.1]],[6,.8,[.45,.1]],[7,.4,[0,.1]],[7,1,[0,.1]]],
   shiftM: [[0,0,[0,.22]],[1,.2,[0,.3]],[1,.86,[0,.3]],[2,.2,[0,-.3]],[2,.95,[0,-.3]],[3,.16,[0,.22]],[3,.55,[0,.22]],[3,.78,[0,0]],[4,.4,[0,0]],[5,0,[0,-.16]],[5,1,[0,-.1]],[6,.4,[0,.3]],[7,.4,[0,.24]],[7,1,[0,.36]]],
@@ -74,36 +75,39 @@ const prog = (i, y) => (y - scenes[i].y0) / (scenes[i].y1 - scenes[i].y0);
 // ---- star-shaped window ----------------------------------------------------------
 const starClip = (cx, cy, r, rot) => 'polygon(' + Array.from({length: 16}, (_, k) => { const q = r * (k % 2 ? .7654 : 1), a = k * Math.PI / 8 + rot; return `${(cx + Math.cos(a) * q).toFixed(1)}px ${(cy + Math.sin(a) * q).toFixed(1)}px`; }).join() + ')';
 
-const hasyl = $('#hasyl'), app = $('#app'), horse = $('.horse'), ray = $('.ray'), frames = $$('.frames img'), halves = $$('.half'), caps = $$('.half figcaption'), phone = $('.phone'), nodes = $$('.nodes span'), bar = $('#bar');
+const hasyl = $('#hasyl'), app = $('#app'), duo = $('#duo'), horse = $('.horse'), ray = $('.ray'), frames = $$('.frames img'), halves = $$('.half'), caps = $$('.half figcaption'), phone = $('.phone'), nodes = $$('.nodes span'), bar = $('#bar');
 const show = (el, v) => { if (el._v !== v) { el._v = v; el.style.visibility = v ? 'visible' : 'hidden'; } };
 let covered = false;
 function worlds(q) {
   const diag = Math.hypot(vw, vh) * .72, cx = vw / 2, cy = vh / 2;
-  const inH = q > 0 && q < .62, inA = q > .5 && q < .995;
-  show(hasyl, inH); show(app, inA); covered = q > .135 && q < .925;
+  const inH = q > 0 && q < .575, inD = q > .53 && q < .735, inA = q > .655 && q < .995;
+  show(hasyl, inH); show(duo, inD); show(app, inA); covered = q > .135 && q < .495 || q > .735 && q < .925;
+  // the point of light both worlds close into and open from
+  const sun = !covered && world && q > .5 && q < .74 ? world.at(MEET) : {x: cx, y: cy};
   if (inH) {
-    const o = clamp(q / .13), r = 14 + diag * Math.pow(o, 2.4);
-    hasyl.style.clipPath = o < 1 ? starClip(cx, cy, r, .3 * (1 - o)) : 'none';
-    hasyl.style.opacity = ramp(q, 0, .02);
-    horse.style.transform = `scale(${(1.5 - .44 * ramp(q, 0, .3) + .25 * ramp(q, .34, .6)).toFixed(4)})`;
+    const o = clamp(q / .13), e = clamp((q - .5) / .07);
+    hasyl.style.clipPath = e > 0 ? starClip(cx + (sun.x - cx) * ease(e), cy + (sun.y - cy) * ease(e), diag * 1.1 * Math.pow(1 - e, 2.2), .5 * e) : o < 1 ? starClip(cx, cy, 14 + diag * Math.pow(o, 2.4), .3 * (1 - o)) : 'none';
+    hasyl.style.opacity = ramp(q, 0, .02) * (1 - ramp(e, .85, 1));
+    horse.style.transform = `scale(${(1.5 - .44 * ramp(q, 0, .3) + .25 * ramp(q, .34, .56)).toFixed(4)})`;
+    horse.style.opacity = 1 - .9 * ramp(q, .33, .38);
     ray.style.transform = `translate3d(${((q - .2) * 90).toFixed(2)}%,0,0)`;
-    // two film frames travel past the camera
-    frames.forEach((f, i) => { const t = clamp((q - .37 - i * .04) / .13), x = i ? 1 : -1;
-      f.style.opacity = ramp(t, 0, .22) * (1 - ramp(t, .82, 1));
-      f.style.transform = `translate3d(${(x * (-6 + t * 14)).toFixed(2)}vw,${((i ? -1 : 1) * (6 - t * 9)).toFixed(2)}vh,${(-700 + t * 1000).toFixed(0)}px) rotateY(${(-x * (16 - t * 20)).toFixed(2)}deg)`; });
+    // two memories drift through the dark hall
+    frames.forEach((f, i) => { const t = clamp((q - .33 - i * .06) / .13), x = i ? 1 : -1;
+      f.style.opacity = ramp(t, 0, .3) * (1 - ramp(t, .74, 1));
+      f.style.transform = `translate3d(${(x * (-4 + t * 8)).toFixed(2)}vw,0,${(-260 + t * 380).toFixed(0)}px) rotateY(${(-x * (7 - t * 10)).toFixed(2)}deg)`; });
+  }
+  if (inD) {
+    // creator and brand come out of the night toward the same light
+    const m = ramp(q, .54, .625), z = clamp((q - .62) / .11);
+    halves.forEach((h, i) => { const s = i ? 1 : -1; h.style.transform = `translate3d(${(s * ((1 - m) * 34 - z * 2)).toFixed(2)}vw,0,0) scale(${(.94 + m * .06 + z * .05).toFixed(4)})`; h.style.opacity = m; caps[i].style.opacity = ramp(q, .59, .63); });
   }
   if (inA) {
-    // brand and creator arrive from two sides, meet, then part to reveal the app
-    const m = ramp(q, .5, .6), z = ramp(q, .65, .74), d = (1 - m) * 101 + z * 101;
-    halves.forEach((h, i) => { const s = i ? 1 : -1; h.style.transform = tall ? `translate3d(0,${s * d}%,0)` : `translate3d(${s * d}%,0,0)`; h.firstElementChild.style.transform = `scale(${1.22 - .2 * ramp(q, .5, .68)})`; caps[i].style.opacity = ramp(q, .57, .61); });
-    app.style.backgroundColor = m < 1 ? 'transparent' : '';
-    const p = ramp(q, .66, .78), t = q - .8;
-    phone.style.visibility = q > .605 ? '' : 'hidden';
+    const p = ramp(q, .68, .79), t = q - .8, w = clamp((q - .655) / .08);
+    phone.style.visibility = ''; phone.style.opacity = ramp(q, .67, .72);
     phone.style.transform = `perspective(1400px) translate3d(0,${((1 - p) * (tall ? 30 : 60)).toFixed(2)}%,${(-600 * (1 - p)).toFixed(0)}px) rotateY(${(-34 * (1 - p) - 14 - t * 90).toFixed(2)}deg) rotateX(${(8 * (1 - p) + 3).toFixed(2)}deg)`;
-    phone.style.opacity = ramp(q, .65, .7);
     const c = clamp((q - .91) / .08);
     if (c > 0) { const n = world ? world.at([HUB.app[0], .1, HUB.app[2]]) : {x: cx, y: cy}; app.style.clipPath = starClip(cx + (n.x - cx) * ease(c), cy + (n.y - cy) * ease(c), diag * 1.1 * Math.pow(1 - c, 2.2), .5 * c); app.style.opacity = 1 - ramp(c, .85, 1); }
-    else { app.style.clipPath = 'none'; app.style.opacity = 1; }
+    else { app.style.clipPath = w < 1 ? starClip(sun.x, sun.y, 8 + diag * 1.45 * Math.pow(w, 2.2), .4 * (1 - w)) : 'none'; app.style.opacity = ramp(w, 0, .12); }
   }
 }
 
@@ -171,7 +175,7 @@ function frame(now) {
   raf = requestAnimationFrame(frame);
 }
 // Still mode: one composed frame per scene, no continuous motion
-const POSE = [0, .6, .5, .44, .3, .8, .5, .94];
+const POSE = [0, .6, .5, .44, .6, .8, .5, .94];
 function paintStill() {
   bar.style.transform = `scaleX(${clamp(scrollY / max)})`;
   if (!world) return;

@@ -21,7 +21,7 @@ tk: {
   mIdea:'Salam, MANAT! Bir pikirim bar:', mPart:'Salam, MANAT! Bilelikde işlemek isleýärin.', mName:'Adym', mRole:'Men',
   end:'Indiki ýagtylyk siziňki bolup biler.', again:'Başyndan görüň',
   altH:'Zümrüt ýaşyl zalda, açyk gapydan düşýän ýagtylykda duran altynsow ahalteke aty', altD:'Dutar çalýan sazanda', altS:'Halynyň öňünde söhbetdeşlik studiýasy',
-  altB:'Aşgabat görünýän kafede kofe stoly', altC:'Kamera tutan wideooperator', altP:'MANAT App-yň baş sahypasy'
+  altB:'Mata we reňk nusgalary bilen işleýän, köýnegi nagyşly zenan dizaýner', altC:'Telefonyň öňünde gürleýän, ýakasy nagyşly ýaşyl köýnekli zenan dörediji', altP:'MANAT App-yň baş sahypasy'
 },
 en: {
   title:'MANAT', skip:'Skip the story', langLabel:'Language', motionOff:'Pause motion', motionOn:'Play motion',
@@ -44,7 +44,7 @@ en: {
   mIdea:'Hello MANAT! I have an idea:', mPart:'Hello MANAT! I would like to work together.', mName:'Name', mRole:'I am a',
   end:'The next light could be yours.', again:'Watch from the start',
   altH:'A golden Akhal-Teke horse in an emerald hall, lit by an open door', altD:'A musician playing the dutar', altS:'An interview studio in front of a Turkmen carpet',
-  altB:'A coffee table in a café overlooking Ashgabat', altC:'A videographer holding a camera', altP:'The MANAT App home screen'
+  altB:'A designer in an embroidered Turkmen dress working with fabric and colour samples', altC:'A creator in a green dress with Turkmen embroidery talking to camera', altP:'The MANAT App home screen'
 },
 ru: {
   title:'MANAT', skip:'Пропустить историю', langLabel:'Язык', motionOff:'Остановить движение', motionOn:'Включить движение',
@@ -67,7 +67,7 @@ ru: {
   mIdea:'Здравствуйте, MANAT! У меня есть идея:', mPart:'Здравствуйте, MANAT! Хочу работать вместе.', mName:'Имя', mRole:'Я',
   end:'Следующий свет может быть вашим.', again:'Смотреть сначала',
   altH:'Золотистый ахалтекинский конь в изумрудном зале, в свете открытой двери', altD:'Музыкант играет на дутаре', altS:'Студия для интервью на фоне туркменского ковра',
-  altB:'Кофейный столик в кафе с видом на Ашхабад', altC:'Видеооператор с камерой', altP:'Главный экран MANAT App'
+  altB:'Дизайнер в платье с туркменской вышивкой работает с тканью и образцами цвета', altC:'Автор в зелёном платье с туркменской вышивкой говорит на камеру', altP:'Главный экран MANAT App'
 },
 tr: {
   title:'MANAT', skip:'Hikâyeyi geç', langLabel:'Dil', motionOff:'Hareketi durdur', motionOn:'Hareketi başlat',
@@ -90,5 +90,5 @@ tr: {
   mIdea:'Merhaba MANAT! Bir fikrim var:', mPart:'Merhaba MANAT! Birlikte çalışmak istiyorum.', mName:'Adım', mRole:'Ben',
   end:'Sıradaki ışık seninki olabilir.', again:'Baştan izle',
   altH:'Zümrüt yeşili salonda, açık kapıdan gelen ışıkta duran altın renkli Ahal Teke atı', altD:'Dutar çalan müzisyen', altS:'Türkmen halısı önünde röportaj stüdyosu',
-  altB:'Aşkabat manzaralı kafede kahve masası', altC:'Kamera tutan videograf', altP:'MANAT App ana ekranı'
+  altB:'Türkmen nakışlı elbisesiyle kumaş ve renk örnekleri üzerinde çalışan tasarımcı', altC:'Türkmen nakışlı yeşil elbisesiyle kameraya konuşan içerik üreticisi', altP:'MANAT App ana ekranı'
 }};
