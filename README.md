@@ -28,4 +28,4 @@ Türkmence bir metni değiştirirken hem `copy.js` hem `index.html` dosyasını 
 - Formlar hiçbir yere veri göndermez. Mesajı hazırlar, ziyaretçi WhatsApp'tan kendisi gönderir. Numara `film.js` dosyasının başındadır.
 - Düşük hareket tercihinde film, sabit karelerden oluşan sakin bir sayfaya dönüşür.
 - Yayın adresi `https://manat.biz/`. Adres değişirse `index.html` içindeki `canonical`, `og:url` ve `og:image` satırlarını da değiştirin.
-- Filmdeki "Hasyl Media-ny açyň" düğmesi şu an `https://www.manat.biz/` adresine gider. Film manat.biz'e geçmeden önce Hasyl Media yeni adresine taşınmalı ve bu bağlantı güncellenmeli; yoksa düğme filmin kendisini açar.
+- Filmdeki "Hasyl Media-ny açyň" düğmesi `https://media.manat.biz/` adresine gider.
