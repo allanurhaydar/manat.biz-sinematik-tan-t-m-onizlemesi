@@ -161,7 +161,7 @@ void main(){
   float dif=I*l.y/(pow(r,1.5)+.35);
   col+=warm*dif*sh*(.045+.55*pat*.5)*fog;
   vec3 rf=normalize(vec3(d.x,-d.y,d.z));float k=max(0.,dot(rf,normalize(l)));
-  col+=vec3(1.,.8,.5)*I*sh*fog*(.3*pow(k,900.)+.055*pow(k,90.))*(1.+pat);
+  col+=vec3(1.,.8,.5)*I*sh*fog*1.25*exp(d.y*5.)*(.3*pow(k,900.)+.055*pow(k,90.))*(1.+pat); // weaker when looked down on, as on wet stone
   if(ECO>.001){
    float rn=h2(ce),rd=length(ce*4.),wv=GROW*62.;
    float on=smoothstep(wv,wv-7.,q+rn*3.),edge=smoothstep(wv-9.,wv-1.,q)*on;
@@ -198,7 +198,7 @@ void main(){float sd=a0.w,u=a1.w;
  vec4 g=proj(p);gl_Position=g;float w=max(g.w,.05);
  float sz=PX*(.0042+.006*sd*sd)*mix(1.,.5,e2*(1.-e3))*mix(1.,2.2,e4)/w,coc=PX*.011*abs(w-FOC)/(w*max(FOC,1.));
  float S=clamp(sz+coc,1.4,60.);gl_PointSize=S;
- b*=min(1.,(sz*sz*1.6+1.2)/(S*S))*smoothstep(.15,.9,w);
+ b*=min(1.,(sz*sz*1.6+1.2)/(S*S))*smoothstep(.15,mix(.9,8.,e4),w); // no large discs right in front of the lens at dawn
  c=vec4(hu,b*DIM);}`,
  `in vec4 c;out vec4 o;void main(){float r=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,.25,r);o=vec4(c.rgb*c.a*a,1.);}`);
 

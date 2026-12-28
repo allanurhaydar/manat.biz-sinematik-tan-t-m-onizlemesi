@@ -39,6 +39,8 @@ a{color:inherit}:focus-visible{outline:2px solid var(--gold);outline-offset:4px;
 header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px var(--g);gap:12px;pointer-events:none}
 header>*{pointer-events:auto}
 header::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;background:linear-gradient(rgba(5,6,6,.72),rgba(5,6,6,.4) 50%,transparent);pointer-events:none}
+/* not fully opaque on purpose: Chromium cropped the canvas behind an opaque fixed bar */
+header::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(9,11,11,.985);border-bottom:1px solid rgba(243,238,228,.08);opacity:0;transition:opacity .3s;pointer-events:none}.docked header::after{opacity:1}
 .logo{display:flex;align-items:center;gap:11px;min-height:44px;text-decoration:none;font-weight:600;font-size:17px;letter-spacing:.02em}
 .logo svg{height:28px;fill:var(--gold)}
 .tools,.langs{display:flex;align-items:center}.tools{gap:8px}
@@ -94,6 +96,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .phone img{width:100%;height:100%;object-fit:cover;border-radius:36px;display:block}
 .w2{z-index:3;left:0;top:50%;width:min(54%,860px);translate:0 -50%}
 .nodes span{position:absolute;left:0;top:0;white-space:nowrap;font-size:16px;font-weight:500;color:var(--gold);opacity:0;padding-bottom:0;will-change:transform}
+.nodes span::before{content:"";position:absolute;z-index:-1;inset:-3px -9px;border-radius:99px;background:rgba(8,10,10,.72)}
 .nodes span::after{content:"";position:absolute;left:50%;top:calc(100% + 6px);width:1px;height:30px;background:currentColor;opacity:.6}
 .nodes .green{color:var(--green)}.nodes .you{color:#fff}
 
@@ -130,6 +133,7 @@ footer a{text-decoration:none;padding:6px 0}footer a:hover{color:var(--gold)}.en
 @media(max-width:760px),(max-aspect-ratio:1/1){
   .left,.right{top:auto;bottom:max(9svh,60px);width:100%;translate:none}
   .w1,.w2{width:100%}
+  #s3 .beat::before{content:"";position:absolute;z-index:-1;inset:-90px 0 -14svh;background:linear-gradient(transparent,rgba(8,9,9,.92) 42%)}
   .horse{object-position:57% 50%}
   .hasyl::after{background:linear-gradient(transparent 36%,rgba(3,13,10,.94) 78%)}
   .frames img{width:150vw}.frames img:first-child{left:-25vw;top:18%}.frames img:last-child{right:-25vw;bottom:18%}

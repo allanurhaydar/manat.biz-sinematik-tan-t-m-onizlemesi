@@ -47,7 +47,7 @@ const K = {
   I: [[0,0,1],[0,1,1.1],[1,1,1.25],[2,.35,2.1],[2,1,2.1],[3,.1,1.2],[3,1,1.5],[4,.3,1.5],[4,.31,1.5],[4,.75,1.7],[4,.9,.5],[5,.2,.5],[5,.8,.9],[6,0,.55],[6,1,.7],[7,.5,1.2],[7,1,1.6]],
   draw: [[0,.45,0],[1,.72,1]], m2: [[1,.82,0],[2,.36,1]], m3: [[2,.9,0],[3,.6,1]], m4: [[4,.3,0],[4,.301,1]],
   people: [[2,.12,0],[2,.36,1],[2,.92,1],[3,.12,0]], thread: [[1,0,1],[1,.8,1],[2,.12,0]], frame: [[2,1,0],[3,.05,1],[4,.3,1],[4,.301,0]], build: [[3,0,0],[3,.6,1.02]],
-  eco: [[4,.3,0],[4,.301,1]], grow: [[4,.4,.12],[4,.88,.2],[5,.3,.3],[5,.7,1]], arc: [[5,.26,0],[5,.72,1]], dawn: [[4,.3,0],[4,.301,.5],[5,.1,.5],[5,.9,1],[7,.4,.8],[7,1,1]],
+  eco: [[4,.3,0],[4,.301,1]], grow: [[4,.4,.12],[4,.88,.2],[5,.3,.3],[5,.7,1]], arc: [[5,.44,0],[5,.78,1]], dawn: [[4,.3,0],[4,.301,.5],[5,.1,.5],[5,.9,1],[7,.4,.8],[7,1,1]],
   halo: [[0,0,2.6],[1,.4,1.7],[2,.3,2.4],[3,.6,2.4],[4,.31,2],[6,0,2.2],[7,1,5]],
   shift: [[0,0,[0,.24]],[0,.8,[0,.2]],[1,.2,[.42,0]],[1,.86,[.42,0]],[2,.2,[0,-.26]],[2,.95,[0,-.26]],[3,.16,[-.44,-.05]],[3,.55,[-.44,-.05]],[3,.78,[0,0]],[4,.4,[0,0]],[5,0,[0,-.1]],[5,.34,[0,-.08]],[5,.62,[0,-.2]],[5,1,[0,-.12]],[6,.4,[.45,.1]],[6,.8,[.45,.1]],[7,.4,[0,.1]],[7,1,[0,.1]]],
   shiftM: [[0,0,[0,.22]],[1,.2,[0,.3]],[1,.86,[0,.3]],[2,.2,[0,-.3]],[2,.95,[0,-.3]],[3,.16,[0,.22]],[3,.55,[0,.22]],[3,.78,[0,0]],[4,.4,[0,0]],[5,0,[0,-.16]],[5,1,[0,-.1]],[6,.4,[0,.3]],[7,.4,[0,.24]],[7,1,[0,.36]]],
@@ -77,7 +77,9 @@ const starClip = (cx, cy, r, rot) => 'polygon(' + Array.from({length: 16}, (_, k
 
 const hasyl = $('#hasyl'), app = $('#app'), duo = $('#duo'), horse = $('.horse'), ray = $('.ray'), frames = $$('.frames img'), halves = $$('.half'), caps = $$('.half figcaption'), phone = $('.phone'), nodes = $$('.nodes span'), bar = $('#bar');
 const show = (el, v) => { if (el._v !== v) { el._v = v; el.style.visibility = v ? 'visible' : 'hidden'; } };
-let covered = false;
+let covered = false, docked = false;
+// where the page scrolls as text, the menu gets a solid ground so nothing reads through it
+const dock = () => { const v = still ? scrollY > 10 : cur > scenes[6].y0 + vh * .5 && scrollY < max - 2; if (v !== docked) root.classList.toggle('docked', docked = v); };
 function worlds(q) {
   const diag = Math.hypot(vw, vh) * .72, cx = vw / 2, cy = vh / 2;
   const inH = q > 0 && q < .575, inD = q > .53 && q < .735, inA = q > .655 && q < .995;
@@ -89,11 +91,11 @@ function worlds(q) {
     hasyl.style.clipPath = e > 0 ? starClip(cx + (sun.x - cx) * ease(e), cy + (sun.y - cy) * ease(e), diag * 1.1 * Math.pow(1 - e, 2.2), .5 * e) : o < 1 ? starClip(cx, cy, 14 + diag * Math.pow(o, 2.4), .3 * (1 - o)) : 'none';
     hasyl.style.opacity = ramp(q, 0, .02) * (1 - ramp(e, .85, 1));
     horse.style.transform = `scale(${(1.5 - .44 * ramp(q, 0, .3) + .25 * ramp(q, .34, .56)).toFixed(4)})`;
-    horse.style.opacity = 1 - .9 * ramp(q, .33, .38);
+    horse.style.opacity = 1 - .9 * ramp(q, .33, .38) + .9 * ramp(q, .47, .515);
     ray.style.transform = `translate3d(${((q - .2) * 90).toFixed(2)}%,0,0)`;
     // two memories drift through the dark hall
     frames.forEach((f, i) => { const t = clamp((q - .33 - i * .06) / .13), x = i ? 1 : -1;
-      f.style.opacity = ramp(t, 0, .3) * (1 - ramp(t, .74, 1));
+      f.style.opacity = ramp(t, 0, .3) * (1 - ramp(t, .7, .95));
       f.style.transform = `translate3d(${(x * (-4 + t * 8)).toFixed(2)}vw,0,${(-260 + t * 380).toFixed(0)}px) rotateY(${(-x * (7 - t * 10)).toFixed(2)}deg)`; });
   }
   if (inD) {
@@ -102,8 +104,8 @@ function worlds(q) {
     halves.forEach((h, i) => { const s = i ? 1 : -1; h.style.transform = `translate3d(${(s * ((1 - m) * 34 - z * 2)).toFixed(2)}vw,0,0) scale(${(.94 + m * .06 + z * .05).toFixed(4)})`; h.style.opacity = m; caps[i].style.opacity = ramp(q, .59, .63); });
   }
   if (inA) {
-    const p = ramp(q, .68, .79), t = q - .8, w = clamp((q - .655) / .08);
-    phone.style.visibility = ''; phone.style.opacity = ramp(q, .67, .72);
+    const p = ramp(q, .665, .775), t = q - .8, w = clamp((q - .655) / .08);
+    phone.style.visibility = ''; phone.style.opacity = ramp(q, .658, .69);
     phone.style.transform = `perspective(1400px) translate3d(0,${((1 - p) * (tall ? 30 : 60)).toFixed(2)}%,${(-600 * (1 - p)).toFixed(0)}px) rotateY(${(-34 * (1 - p) - 14 - t * 90).toFixed(2)}deg) rotateX(${(8 * (1 - p) + 3).toFixed(2)}deg)`;
     const c = clamp((q - .91) / .08);
     if (c > 0) { const n = world ? world.at([HUB.app[0], .1, HUB.app[2]]) : {x: cx, y: cy}; app.style.clipPath = starClip(cx + (n.x - cx) * ease(c), cy + (n.y - cy) * ease(c), diag * 1.1 * Math.pow(1 - c, 2.2), .5 * c); app.style.opacity = 1 - ramp(c, .85, 1); }
@@ -147,6 +149,8 @@ function paint(y, t) {
   if (y > scenes[3].y0 && prog(3, y) < 1) { const h = clamp(build) * world.H; if (build > 0) light[1] = Math.max(light[1], h + .15); }
   const off = [...g(tall ? 'shiftM' : 'shift')];
   if (!tall && vh < 480) off[1] += .2 * (1 - ramp(prog(0, y), .6, 1)) - .24 * ramp(prog(4, y), .92, 1) * (1 - ramp(prog(6, y), 0, .4)); // phones held sideways
+  // on short screens the closing words sit higher, so the horse and the light move up to stay clear of them
+  off[1] += ramp(prog(7, y), .3, .9) * (tall ? Math.max(0, 430 / vh - .51) * 2 : vh < 480 ? .34 : 0);
   const focus = Math.hypot(pos[0] - tgt[0], pos[1] - tgt[1], pos[2] - tgt[2]);
   world.draw({t, pos, tgt, up: g('up'), light, I, m: [uD, g('m2'), g('m3'), g('m4')], people: g('people'), thread: g('thread'), horse: steed, frame: g('frame'), build, eco: g('eco'), grow: g('grow'), arc: g('arc'), dawn: g('dawn'), halo: g('halo') + idea * write * 1.6, focus, off, dim: g('dim')});
 }
@@ -164,13 +168,15 @@ function frame(now) {
   idea += (ideaTo - idea) * (1 - Math.exp(-dt * 3)); burst *= Math.exp(-dt * .9);
   mc[0] += (mouse[0] - mc[0]) * dt * 2; mc[1] += (mouse[1] - mc[1]) * dt * 2;
   bar.style.transform = `scaleX(${clamp(cur / max)})`;
+  dock();
   worlds(prog(4, cur));
   beats.forEach(b => { const q = prog(b.i, cur), o = ramp(q, b.a, b.a + .1) * (1 - ramp(q, b.b - .1, b.b)); if (o === b.o) return; b.o = o; const out = q > (b.a + b.b) / 2; b.el.style.opacity = o; b.el.style.transform = `translate3d(0,${((1 - o) * (out ? -36 : 36)).toFixed(1)}px,0) scale(${(out ? 1 + (1 - o) * .04 : .97 + o * .03).toFixed(4)})`; b.el.style.pointerEvents = o > .5 ? '' : 'none'; b.el.querySelectorAll('a').forEach(a => a.style.pointerEvents = o > .5 ? 'auto' : 'none'); });
   if (world && !covered) {
-    ride(cur, dt); paint(cur, clock); labels(prog(5, cur));
     // step the resolution down if the device cannot keep up
     // (but not when the browser itself caps the frame rate, as iPhone low-power mode does)
     if (tune) { slow += dt; if (++count === 60) { const avg = slow / 60; if (before && avg > before * .92) { world.raise(); tune = false; } else if (avg > .023) { before = avg; tune = world.lower(); } else before = 0; slow = count = 0; } }
+    // draw after a resolution change: resizing wipes the canvas
+    ride(cur, dt); paint(cur, clock); labels(prog(5, cur));
   }
   raf = requestAnimationFrame(frame);
 }
@@ -178,6 +184,7 @@ function frame(now) {
 const POSE = [0, .6, .5, .44, .6, .8, .5, .94];
 function paintStill() {
   bar.style.transform = `scaleX(${clamp(scrollY / max)})`;
+  dock();
   if (!world) return;
   let i = 0; scenes.forEach((s, k) => { if (s.el.getBoundingClientRect().top < innerHeight * .5) i = k; });
   const key = [i, vw, innerHeight, ideaTo.toFixed(2)].join(); if (key === lastKey) return; lastKey = key; idea = ideaTo; burst = 0; mc[0] = mc[1] = 0;
