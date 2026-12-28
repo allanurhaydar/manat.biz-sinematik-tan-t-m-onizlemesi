@@ -67,6 +67,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .scroll::after{content:"";width:1px;height:44px;background:linear-gradient(var(--gold),transparent);animation:drip 2.4s ease-in-out infinite;transform-origin:0 0}
 @keyframes drip{0%{transform:scaleY(0)}60%,100%{transform:none;opacity:0}30%{opacity:1}}
 
+.world .beat{opacity:0}.world .go{visibility:visible} /* links stay reachable by keyboard while their world is hidden */
 .world{isolation:isolate;position:absolute;inset:0;overflow:hidden;visibility:hidden}
 .hasyl{background:#04130e;clip-path:circle(0)}
 .horse{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;transform-origin:39% 45%;will-change:transform}
@@ -103,6 +104,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #partForm{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,7vw,120px);width:min(1320px,100%);margin:auto;align-items:start}
 #share{position:relative;isolation:isolate}#share::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,8,8,.74),rgba(7,8,8,.45) 45%,transparent 75%);-webkit-mask:linear-gradient(transparent,#000 22% 80%,transparent);mask:linear-gradient(transparent,#000 22% 80%,transparent)}
 .two{background:linear-gradient(transparent,rgba(7,8,8,.6) 22% 78%,transparent)}
+input,textarea,.main{scroll-margin:100px 0 60px}
 label,legend{display:block;margin:26px 0 8px;font-size:15px;color:var(--soft);padding:0}
 input:not([type=radio]),textarea{display:block;width:100%;background:rgba(12,13,13,.55);color:var(--ink);font:inherit;font-size:19px;border:0;border-bottom:1px solid #6d675a;border-radius:10px 10px 0 0;padding:13px 14px;transition:border-color .2s,background .2s}
 textarea{resize:vertical;min-height:112px}
@@ -135,7 +137,7 @@ footer a{text-decoration:none;padding:6px 0}footer a:hover{color:var(--gold)}.en
   .half{width:100%;height:50.1%}.half.a{bottom:auto}.half.b{top:auto}
   .half.a figcaption{right:auto;left:var(--g);bottom:24px}.half.b figcaption{left:var(--g);bottom:9svh}
   .half.a img{object-position:50% 60%}.half.b img{object-position:50% 30%}
-  .phone{right:50%;top:9svh;height:52svh;margin:0 calc(52svh*-.231) 0 0;border-radius:30px;padding:6px}.phone img{border-radius:25px}
+  .phone{--ph:min(52svh,100svh - 372px);right:50%;top:max(9svh,66px);height:var(--ph);margin:0 calc(var(--ph)*-.231) 0 0;border-radius:30px;padding:6px}.phone img{border-radius:25px}
   .w2{top:auto;bottom:max(4svh,28px);translate:none}
   .lock{margin-bottom:12px}.beat p{margin-top:12px}.go{margin-top:18px}
   .nodes span{font-size:15px}
@@ -143,6 +145,8 @@ footer a{text-decoration:none;padding:6px 0}footer a:hover{color:var(--gold)}.en
 }
 @media(max-width:760px){#share::before{background:rgba(7,8,8,.55)}}
 @media(max-width:380px){.logo{font-size:0;gap:0}}
+
+@media(max-height:480px) and (min-aspect-ratio:1/1){header::before{bottom:0}h1,h2:not(.lock){font-size:36px}.high{top:62px}.low{bottom:14px}.beat p{margin-top:8px}.scroll::after{height:20px}.lock{margin-bottom:12px}.go{margin-top:14px}.w1{bottom:24px}}
 
 /* Still mode: the same film as a quiet sequence of frames */
 .still .scene{height:auto;margin-top:0}

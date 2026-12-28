@@ -97,7 +97,7 @@ function worlds(q) {
     halves.forEach((h, i) => { const s = i ? 1 : -1; h.style.transform = tall ? `translate3d(0,${s * d}%,0)` : `translate3d(${s * d}%,0,0)`; h.firstElementChild.style.transform = `scale(${1.22 - .2 * ramp(q, .5, .68)})`; caps[i].style.opacity = ramp(q, .57, .61); });
     app.style.backgroundColor = m < 1 ? 'transparent' : '';
     const p = ramp(q, .66, .78), t = q - .8;
-    phone.style.visibility = q > .605 ? 'visible' : 'hidden';
+    phone.style.visibility = q > .605 ? '' : 'hidden';
     phone.style.transform = `perspective(1400px) translate3d(0,${((1 - p) * (tall ? 30 : 60)).toFixed(2)}%,${(-600 * (1 - p)).toFixed(0)}px) rotateY(${(-34 * (1 - p) - 14 - t * 90).toFixed(2)}deg) rotateX(${(8 * (1 - p) + 3).toFixed(2)}deg)`;
     phone.style.opacity = ramp(q, .65, .7);
     const c = clamp((q - .91) / .08);
@@ -127,8 +127,10 @@ function paint(y, t) {
   I += (idea * 1.5 + burst * 1.4) * write; light[1] += (idea * .5 + burst * 1.2) * write;
   const build = g('build');
   if (y > scenes[3].y0 && prog(3, y) < 1) { const h = clamp(build) * world.H; if (build > 0) light[1] = Math.max(light[1], h + .15); }
+  const off = [...g(tall ? 'shiftM' : 'shift')];
+  if (!tall && vh < 480) off[1] += .2 * (1 - ramp(prog(0, y), .6, 1)) - .24 * ramp(prog(4, y), .92, 1) * (1 - ramp(prog(6, y), 0, .4)); // phones held sideways
   const focus = Math.hypot(pos[0] - tgt[0], pos[1] - tgt[1], pos[2] - tgt[2]);
-  world.draw({t, pos, tgt, up: g('up'), light, I, m: [uD, g('m2'), g('m3'), g('m4')], people: g('people'), thread: g('thread'), frame: g('frame'), build, eco: g('eco'), grow: g('grow'), dawn: g('dawn'), halo: g('halo') + idea * write * 1.6, focus, off: g(tall ? 'shiftM' : 'shift'), dim: g('dim')});
+  world.draw({t, pos, tgt, up: g('up'), light, I, m: [uD, g('m2'), g('m3'), g('m4')], people: g('people'), thread: g('thread'), frame: g('frame'), build, eco: g('eco'), grow: g('grow'), dawn: g('dawn'), halo: g('halo') + idea * write * 1.6, focus, off, dim: g('dim')});
 }
 function labels(q) {
   [HUB.hasyl, HUB.app, HUB.you].forEach((h, i) => { const n = nodes[i], a = still ? 1 : ramp(q, .14 + i * .1, .24 + i * .1) * (1 - ramp(q, .97, 1.0)); n.style.opacity = a;
