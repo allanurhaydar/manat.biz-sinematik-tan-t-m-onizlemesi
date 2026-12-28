@@ -24,18 +24,28 @@ window.createWorld = function (canvas) {
   // people: capsules, shared by the dark solid bodies and the particles on them
   const PEOPLE = [], NP = 9, RAD = 2.9;
   for (let i = 0; i < NP; i++) {
-    const a = (i + .5) / NP * TAU + (R() - .5) * .2, rr = RAD + (R() - .5) * .5, s = .93 + R() * .16, dress = i % 3 === 1;
-    PEOPLE.push({a, x: Math.sin(a) * rr, z: Math.cos(a) * rr, s, dress, arm: R()});
+    const a = (i + .5) / NP * TAU + (R() - .5) * .2, rr = RAD + (R() - .5) * .5, s = .93 + R() * .16, dress = [1, 4, 6, 8].includes(i);
+    PEOPLE.push({a, x: Math.sin(a) * rr, z: Math.cos(a) * rr, s, dress, arm: [.1, .7, .45, .9, .2, .6, .4, .75, .9][i], turn: (R() - .5) * .5});
   }
   const caps = p => {
-    const c = [], add = (x0, y0, z0, r0, x1, y1, z1, r1, fx = 1) => c.push({a:[x0, y0, z0], b:[x1, y1, z1], r0, r1, fx});
-    add(0, 1.61, .015, .098, 0, 1.68, .015, .092); add(0, 1.44, 0, .05, 0, 1.55, 0, .05);
-    add(-.115, 1.36, 0, .088, .115, 1.36, 0, .088); add(0, 1.02, 0, .125, 0, 1.33, 0, .165, 1.05);
-    if (p.dress) add(0, .06, 0, .27, 0, 1.0, 0, .135);
-    else { add(0, .93, 0, .15, 0, 1.06, 0, .13); add(-.1, .07, 0, .06, -.08, .9, 0, .095); add(.1, .07, .05, .06, .08, .9, 0, .095); add(-.1, .04, .02, .045, -.11, .04, .15, .04); add(.1, .04, .07, .045, .11, .04, .2, .04); }
-    const f = p.arm; // forearms lift toward the light
-    add(-.215, 1.33, 0, .056, -.27, 1.05, .02, .047); add(-.27, 1.05, .02, .045, -.2, f > .5 ? 1.13 : .82, f > .5 ? .27 : .1, .034);
-    add(.215, 1.33, 0, .056, .27, 1.05, .02, .047); add(.27, 1.05, .02, .045, .2, f < .6 ? 1.15 : .82, f < .6 ? .28 : .1, .034);
+    const f = p.arm, c = [], add = (x0, y0, z0, r0, x1, y1, z1, r1, fx = 1) => c.push({a:[x0, y0, z0], b:[x1, y1, z1], r0, r1, fx});
+    // head, hair, neck
+    add(0, 1.585, .03, .07, 0, 1.665, .005, .088); add(0, 1.45, -.005, .05, 0, 1.56, .005, .046);
+    if (p.dress) { add(0, 1.66, -.03, .088, 0, 1.6, -.05, .08); if (f > .5) add(0, 1.56, -.075, .055, 0, 1.2, -.13, .03); else add(0, 1.69, -.115, .045, 0, 1.7, -.12, .045); }
+    // sloping shoulders, chest and waist as one soft volume
+    const w = p.dress ? .85 : 1;
+    add(-.055, 1.43, -.005, .05, -.165 * w, 1.375, 0, .062); add(.055, 1.43, -.005, .05, .165 * w, 1.375, 0, .062);
+    add(0, 1.1, 0, .115 * w, 0, 1.31, 0, .15 * w); add(-.07 * w, 1.12, 0, .085 * w, -.09 * w, 1.33, 0, .1 * w); add(.07 * w, 1.12, 0, .085 * w, .09 * w, 1.33, 0, .1 * w);
+    if (p.dress) { add(0, .98, 0, .145, 0, 1.12, 0, .11); add(0, .05, 0, .235, 0, .98, 0, .14); add(-.07, .05, .03, .15, 0, .9, 0, .1); add(.08, .05, -.02, .15, 0, .9, 0, .1); }
+    else {
+      add(0, .92, 0, .14, 0, 1.1, 0, .12);
+      add(-.1, .08, 0, .052, -.095, .5, .01, .066); add(-.095, .5, .01, .066, -.075, .92, 0, .09); add(.11, .08, .06, .052, .1, .5, .04, .066); add(.1, .5, .04, .066, .075, .92, 0, .09);
+      add(-.1, .035, .01, .04, -.115, .03, .15, .036); add(.11, .035, .07, .04, .125, .03, .21, .036);
+    }
+    // arms rest against the body; one or both hands lift toward the light
+    const arm = (s, up) => { const x = s * .2 * w, e = up ? [s * .235, 1.1, .05] : [s * .245, 1.09, -.02], h = up ? [s * .13, 1.2, .27] : [s * .215, .84, .06];
+      add(x, 1.36, 0, .057, ...e, .044); add(...e, .043, ...h, .03); add(...h, .03, h[0] - s * .01, h[1] + (up ? .05 : -.07), h[2] + (up ? .05 : .015), .022); };
+    arm(-1, f > .55); arm(1, f < .3 || f > .8);
     return c;
   };
   const onCap = (c, u, v) => { // v in -.25..1.25 (ends are round)
@@ -48,7 +58,7 @@ window.createWorld = function (canvas) {
     return [[0, 1, 2].map(i => c.a[i] + d[i] * t + n[i] * r), n];
   };
   const place = (p, q, n) => { // face the centre
-    const f = p.a + Math.PI, c = Math.cos(f), s = Math.sin(f), rot = v => [v[0] * c + v[2] * s, v[1], -v[0] * s + v[2] * c], a = rot(q), b = rot(n);
+    const f = p.a + Math.PI + p.turn, c = Math.cos(f), s = Math.sin(f), rot = v => [v[0] * c + v[2] * s, v[1], -v[0] * s + v[2] * c], a = rot(q), b = rot(n);
     return [[a[0] * p.s + p.x, Math.max(.004, a[1] * p.s), a[2] * p.s + p.z], b];
   };
   const body = [], idx = [];
@@ -224,7 +234,7 @@ void main(){vec2 p=a0.xy;float id=a1.x,sd=a1.y,z=a0.z,y=p.y,W=6.2832;
   const mesh = prog(`layout(location=0)in vec3 a0;layout(location=1)in vec3 a1;out vec3 p,n;${PROJ}void main(){p=a0;n=a1;gl_Position=proj(a0);}`,
  `in vec3 p,n;out vec4 o;uniform float A;void main(){vec3 l=L-p,N=normalize(n);float d=dot(l,l);float k=max(0.,dot(N,l)/sqrt(d));
  vec3 v=normalize(C-p);float rim=pow(1.-max(0.,dot(N,v)),3.)*max(0.,dot(N,l)/sqrt(d)+.35);
- vec3 c=vec3(1.,.70,.38)*I*(k*k*.12+rim*.55)/(.5+d)+vec3(.0008);c=pow(1.-exp(-c*1.7),vec3(.4545));o=vec4(c*A,A);}`);
+ vec3 c=vec3(1.,.70,.38)*I*(k*k*.075+rim*.6)/(.5+d)+vec3(.0008);c=pow(1.-exp(-c*1.7),vec3(.4545));o=vec4(c*A,A);}`);
 
   const lin = prog(`layout(location=0)in vec4 a0;uniform float KEY,A;out float b;${PROJ}
 void main(){float k=a0.w,h=KEY-k;b=A*step(0.,h)*(.34+1.5*exp(-h*26.))*smoothstep(.1,1.2,(V*vec4(a0.xyz,1.)).z*-1.);gl_Position=proj(a0.xyz);}`,

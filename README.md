@@ -28,3 +28,4 @@ Türkmence bir metni değiştirirken hem `copy.js` hem `index.html` dosyasını 
 - Formlar hiçbir yere veri göndermez. Mesajı hazırlar, ziyaretçi WhatsApp'tan kendisi gönderir. Numara `film.js` dosyasının başındadır.
 - Düşük hareket tercihinde film, sabit karelerden oluşan sakin bir sayfaya dönüşür.
 - `index.html` içindeki `noindex` etiketi önizleme içindir; canlıya alırken kaldırın.
+- Paylaşım kapağı `img/share.jpg`. Canlı adres belli olunca `og:image` değerini tam adrese çevirin (`https://…/img/share.jpg`); WhatsApp ve sosyal ağlar göreli yolu okumaz.
