@@ -1,6 +1,6 @@
 # MANAT — sinematik tanıtım önizlemesi
 
-Kaydırdıkça ilerleyen interaktif kısa film: bir ışık noktası önce fikre, sonra insanlara, projeye ve MANAT ekosistemine dönüşür. Hasyl Media ve MANAT App filmin içinde kendi dünyalarıyla yer alır.
+Kaydırdıkça ilerleyen interaktif kısa film: bir ışık noktası önce fikre, sonra insanlara, projeye ve büyüyen MANAT dünyasına dönüşür. Hasyl Media ve MANAT App filmin içinde kendi dünyalarıyla yer alır.
 
 Düz HTML, CSS ve WebGL2. Kurulum, derleme ve dış bağımlılık yok.
 
