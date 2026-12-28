@@ -141,6 +141,7 @@ footer a{text-decoration:none;padding:6px 0}footer a:hover{color:var(--gold)}.en
   .w2{top:auto;bottom:max(4svh,28px);translate:none}
   .lock{margin-bottom:12px}.beat p{margin-top:12px}.go{margin-top:18px}
   .nodes span{font-size:15px}
+  footer{padding-top:52svh}
   #partForm{grid-template-columns:minmax(0,1fr)}.end{margin-left:0}
 }
 @media(max-width:760px){#share::before{background:rgba(7,8,8,.55)}}

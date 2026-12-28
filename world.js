@@ -192,6 +192,35 @@ void main(){float sd=a0.w,u=a1.w;
  c=vec4(hu,b*DIM);}`,
  `in vec4 c;out vec4 o;void main(){float r=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,.25,r);o=vec4(c.rgb*c.a*a,1.);}`);
 
+  // The horse of light. Points are in the pixels of the source photo; joints are placed on the same picture.
+  const steed = prog(`layout(location=0)in vec4 a0;layout(location=1)in vec2 a1;uniform vec4 H;uniform float YAW,GAIT,PH,PX,MIR,SOLID,A;out vec4 c;
+${PROJ}
+void turn(inout vec2 p,vec2 o,float a){float s=sin(a),k=cos(a);p-=o;p=vec2(p.x*k-p.y*s,p.x*s+p.y*k)+o;}
+void main(){vec2 p=a0.xy;float id=a1.x,sd=a1.y,z=a0.z,y=p.y,W=6.2832;
+ // angles are in photo space (y down, the horse faces -x): positive swings a hanging leg forward
+ if(id>.5&&id<4.5){bool fr=id<2.5;float o=id<1.5?.52:id<2.5?.40:id<3.5?.0:.10,a=W*(PH+o);
+  vec2 top=fr?vec2(975.,520.):vec2(1312.,480.),kn=id<1.5?vec2(963.,692.):id<2.5?vec2(1001.,692.):id<3.5?vec2(1322.,690.):vec2(1384.,682.),
+   fe=id<1.5?vec2(957.,812.):id<2.5?vec2(1000.,812.):id<3.5?vec2(1298.,808.):vec2(1384.,808.);
+  float up=GAIT*(fr?.12+.78*sin(a):.02+.72*sin(a)),fl=GAIT*max(0.,sin(a+1.35));
+  turn(p,fe,-(fr?.9:.7)*fl*smoothstep(800.,822.,y));
+  turn(p,kn,(fr?-1.55:.62)*fl*smoothstep(676.,706.,y));
+  turn(p,top,up*(fr?smoothstep(545.,625.,y):smoothstep(545.,665.,y)));
+  z+=(id<1.5||(id>2.5&&id<3.5))?-55.:15.;}
+ if(id>4.5){float l=clamp((y-420.)/400.,0.,1.);turn(p,vec2(1368.,425.),-GAIT*(1.02+.12*sin(W*PH))*smoothstep(0.,.12,l)-l*l*(.05*sin(T*1.1)+GAIT*.22*sin(W*PH-l*3.)));}
+ if(id>4.5){float l=clamp((y-430.)/390.,0.,1.);p.y+=(sd-.5)*l*l*GAIT*95.;p.x+=l*l*GAIT*70.*fract(sd*31.);}
+ float nk=smoothstep(1010.,850.,a0.x)*smoothstep(520.,330.,y);
+ turn(p,vec2(965.,470.),nk*(GAIT*(-.26+.10*sin(W*PH+.6))+.018*sin(T*.6)));
+ turn(p,vec2(1150.,480.),GAIT*.075*sin(W*PH+2.2));
+ vec3 q=vec3((1165.-p.x)/300.,(858.-p.y)/300.+GAIT*.13*(.5+.5*sin(W*PH-.6)),z/300.);
+ float fly=step(.9,sd)*GAIT*fract(sd*137.+PH*1.3);q.x-=fly*2.4;q.y+=fly*.35*sin(sd*300.);
+ q*=H.w;float s=sin(YAW),k=cos(YAW);q=vec3(q.x*k+q.z*s,q.y*MIR,-q.x*s+q.z*k)+H.xyz;
+ vec4 g=proj(q);gl_Position=g;float w=max(g.w,.1),S=PX*H.w*.0145*(.75+.6*fract(sd*57.))/w;
+ gl_PointSize=max(SOLID>.5?S*2.6:S,1.3);
+ vec3 l=L-q;float b=a0.w*(.75+.35*sin(T*1.3+sd*80.)*sd)+.5*I*a0.w/(1.+dot(l,l)*.25);
+ b*=1.15*(1.-fly)*min(1.,.45+S*.4);if(MIR<0.)b*=.2*exp(-abs(q.y)*.5);
+ c=vec4(mix(vec3(1.,.70,.34),vec3(1.,.94,.80),a0.w*a0.w),b*A);if(SOLID>.5)c=vec4(vec3(1.,.60,.24)*(.05+.52*a0.w*a0.w)*A,min(A,1.)*.8*(1.-step(.9,sd)));}`,
+ `in vec4 c;out vec4 o;uniform float SOLID;void main(){float r=length(gl_PointCoord-.5)*2.,a=smoothstep(1.,.3,r);o=SOLID>.5?vec4(c.rgb*c.a*a,c.a*a):vec4(c.rgb*c.a*a,1.);}`);
+
   const mesh = prog(`layout(location=0)in vec3 a0;layout(location=1)in vec3 a1;out vec3 p,n;${PROJ}void main(){p=a0;n=a1;gl_Position=proj(a0);}`,
  `in vec3 p,n;out vec4 o;uniform float A;void main(){vec3 l=L-p,N=normalize(n);float d=dot(l,l);float k=max(0.,dot(N,l)/sqrt(d));
  vec3 v=normalize(C-p);float rim=pow(1.-max(0.,dot(N,v)),3.)*max(0.,dot(N,l)/sqrt(d)+.35);
@@ -211,6 +240,9 @@ void main(){float k=a0.w,h=KEY-k;b=A*step(0.,h)*(.34+1.5*exp(-h*26.))*smoothstep
   const vP = vao(P, 20, [[4, 0], [4, 4], [4, 8], [4, 12], [4, 16]]);
   const vB = vao(new Float32Array(body), 6, [[3, 0], [3, 3]], new Uint32Array(idx));
   const vL = vao(new Float32Array(lines), 4, [[4, 0]]);
+  const raw = Uint8Array.from(atob(window.HORSE || ''), c => c.charCodeAt(0)), NH = raw.length / 8, hd = new Float32Array(NH * 6);
+  for (let i = 0; i < NH; i++) { const b = raw.subarray(i * 8, i * 8 + 8); hd.set([b[0] * 256 + b[1], b[2] * 256 + b[3], b[4], b[5] / 255, b[6], b[7] / 255], i * 6); }
+  const vH = vao(hd, 6, [[4, 0], [2, 4]]);
   const v0 = gl.createVertexArray();
   const F = new Float32Array(PEOPLE.flatMap(p => [p.x, p.z, p.dress ? .3 : .25]));
 
@@ -247,9 +279,15 @@ void main(){float k=a0.w,h=KEY-k;b=A*step(0.,h)*(.34+1.5*exp(-h*26.))*smoothstep
       gl.depthMask(false); gl.blendFunc(gl.ONE, gl.ONE);
       if (s.thread > .01 && s.m[0] > 0) { q = use(lin); f1(q, 'KEY', s.m[0]); f1(q, 'A', s.thread); gl.bindVertexArray(vL); gl.drawArrays(gl.LINES, 0, nThread); }
       if (s.frame > .01) { q = use(lin); f1(q, 'KEY', s.build); f1(q, 'A', s.frame); gl.bindVertexArray(vL); gl.drawArrays(gl.LINES, nThread, nTower); }
-      if (s.eco > .01) { q = use(lin); f1(q, 'KEY', s.grow * 1.6); f1(q, 'A', .75 * s.dim); gl.bindVertexArray(vL); gl.drawArrays(gl.LINES, nThread + nTower, nArc); }
+      if (s.eco > .01) { q = use(lin); f1(q, 'KEY', s.arc * 1.6); f1(q, 'A', .7 * s.dim); gl.bindVertexArray(vL); gl.drawArrays(gl.LINES, nThread + nTower, nArc); }
       q = use(pts); gl.uniform4fv(q.u('M'), s.m); f1(q, 'FOC', s.focus); f1(q, 'PX', Hh / tan * .5); f1(q, 'GROW', s.grow); f1(q, 'DIM', s.dim);
       gl.bindVertexArray(vP); gl.drawArrays(gl.POINTS, 0, N);
+      if (s.horse && s.horse.a > .01) {
+        const h = s.horse; q = use(steed); gl.uniform4f(q.u('H'), ...h.pos, h.size); f1(q, 'YAW', h.yaw); f1(q, 'GAIT', h.gait); f1(q, 'PH', h.phase); f1(q, 'PX', Hh / tan * .5); f1(q, 'A', h.a);
+        gl.bindVertexArray(vH); f1(q, 'MIR', -1); f1(q, 'SOLID', 0); gl.drawArrays(gl.POINTS, 0, NH);
+        f1(q, 'MIR', 1); f1(q, 'SOLID', 1); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.drawArrays(gl.POINTS, 0, NH);
+        gl.blendFunc(gl.ONE, gl.ONE); f1(q, 'SOLID', 0); gl.drawArrays(gl.POINTS, 0, NH);
+      }
       gl.disable(gl.DEPTH_TEST);
       if (s.I > .01) { q = use(glow); f1(q, 'SZ', s.halo); gl.bindVertexArray(v0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
     }

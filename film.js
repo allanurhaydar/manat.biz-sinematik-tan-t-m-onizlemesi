@@ -39,17 +39,18 @@ reduce.addEventListener('change', () => setStill(reduce.matches));
 // Every keyframe is [scene, progress 0..1 within the scene, value]
 const HUB = {hasyl: [-4, 0, -4], app: [4, 0, -8], you: [0, 0, 4]};
 const K = {
-  pos: [[0,0,[0,1.25,7.2]],[0,1,[0,1.5,5.4]],[1,.45,[1.7,2.3,4.3]],[1,1,[0,1.75,5]],[2,.35,[-2.9,1.35,6.1]],[2,1,[4.3,1.9,5.6]],[3,.32,[8.6,3.6,8.6]],[3,.6,[5.2,2.2,4.6]],[3,.8,[.5,.35,.9]],[3,1,[.02,.9,.05]],[4,.2,[.02,3,.05]],[4,.5,[0,3.4,15]],[4,1,[0,3.4,15]],[5,.5,[0,5.2,17]],[5,1,[0,6.2,20]],[6,.55,[0,2.5,13]],[7,1,[0,2.2,12]]],
-  tgt: [[0,0,[0,1.55,0]],[0,1,[0,1.8,0]],[1,1,[0,1.8,0]],[2,.35,[0,1.05,0]],[2,1,[0,1.25,0]],[3,.32,[0,3.5,0]],[3,.6,[0,4.4,0]],[3,.8,[0,8,0]],[3,1,[0,9,0]],[4,.2,[0,11,0]],[4,.5,[0,1.4,-4]],[4,1,[0,1.4,-4]],[5,.5,[0,1.3,-8]],[5,1,[0,1.3,-8]],[6,.55,[0,2.6,-6]],[7,1,[0,3.2,-6]]],
+  pos: [[0,0,[0,1.25,7.2]],[0,1,[0,1.5,5.4]],[1,.45,[1.7,2.3,4.3]],[1,1,[0,1.75,5]],[2,.35,[-2.9,1.35,6.1]],[2,1,[4.3,1.9,5.6]],[3,.32,[8.6,3.6,8.6]],[3,.6,[5.2,2.2,4.6]],[3,.8,[.5,.35,.9]],[3,1,[.02,.9,.05]],[4,.2,[.02,3,.05]],[4,.5,[0,3.4,15]],[4,1,[0,3.4,15]],[5,.12,[0,1.5,9]],[5,.34,[0,1.8,9.5]],[5,.62,[0,5.2,17]],[5,1,[0,6.2,20]],[6,.55,[0,2.5,13]],[7,1,[0,2.2,12]]],
+  tgt: [[0,0,[0,1.55,0]],[0,1,[0,1.8,0]],[1,1,[0,1.8,0]],[2,.35,[0,1.05,0]],[2,1,[0,1.25,0]],[3,.32,[0,3.5,0]],[3,.6,[0,4.4,0]],[3,.8,[0,8,0]],[3,1,[0,9,0]],[4,.2,[0,11,0]],[4,.5,[0,1.4,-4]],[4,1,[0,1.4,-4]],[5,.12,[0,1.9,-2]],[5,.34,[0,2,-2]],[5,.62,[0,1.3,-8]],[5,1,[0,1.3,-8]],[6,.55,[0,2.6,-6]],[7,1,[0,3.2,-6]]],
   up: [[3,.6,[0,1,0]],[3,.82,[0,.4,-1]],[3,1,[0,.05,-1]],[4,.3,[0,.05,-1]],[4,.31,[0,1,0]]],
   light: [[0,0,[0,1.75,0]],[2,0,[0,1.9,0]],[2,.4,[0,1.35,0]],[3,.04,[0,1.35,0]],[3,.12,[0,.3,0]],[3,.58,[0,8.8,0]],[4,.3,[0,8.8,0]],[4,.31,[0,1.2,4]],[5,1,[0,1.2,4]],[6,.55,[0,2.5,4]],[7,.5,[0,3.2,-2]],[7,1,[0,4.6,-6]]],
   I: [[0,0,1],[0,1,1.1],[1,1,1.25],[2,.35,2.1],[2,1,2.1],[3,.1,1.2],[3,1,1.5],[4,.3,1.5],[4,.31,.5],[5,.2,.5],[5,.8,.9],[6,0,.55],[6,1,.7],[7,.5,1.2],[7,1,1.6]],
   draw: [[0,.45,0],[1,.72,1]], m2: [[1,.82,0],[2,.36,1]], m3: [[2,.9,0],[3,.6,1]], m4: [[4,.3,0],[4,.301,1]],
   people: [[2,.12,0],[2,.36,1],[2,.92,1],[3,.12,0]], thread: [[1,0,1],[1,.8,1],[2,.12,0]], frame: [[2,1,0],[3,.05,1],[4,.3,1],[4,.301,0]], build: [[3,0,0],[3,.6,1.02]],
-  eco: [[4,.3,0],[4,.301,1]], grow: [[4,.88,.08],[5,.62,1]], dawn: [[4,.3,0],[4,.301,.5],[5,.1,.5],[5,.9,1],[7,.4,.8],[7,1,1]],
+  eco: [[4,.3,0],[4,.301,1]], grow: [[4,.88,.2],[5,.3,.3],[5,.7,1]], arc: [[5,.26,0],[5,.72,1]], dawn: [[4,.3,0],[4,.301,.5],[5,.1,.5],[5,.9,1],[7,.4,.8],[7,1,1]],
   halo: [[0,0,2.6],[1,.4,1.7],[2,.3,2.4],[3,.6,2.4],[4,.31,2],[6,0,2.2],[7,1,5]],
-  shift: [[0,0,[0,.24]],[0,.8,[0,.2]],[1,.2,[.42,0]],[1,.86,[.42,0]],[2,.2,[0,-.26]],[2,.95,[0,-.26]],[3,.16,[-.44,-.05]],[3,.55,[-.44,-.05]],[3,.78,[0,0]],[4,.4,[0,0]],[5,0,[0,-.2]],[5,1,[0,-.12]],[6,.4,[.45,.1]],[6,.8,[.45,.1]],[7,.4,[0,.1]],[7,1,[0,.1]]],
-  shiftM: [[0,0,[0,.22]],[1,.2,[0,.3]],[1,.86,[0,.3]],[2,.2,[0,-.3]],[2,.95,[0,-.3]],[3,.16,[0,.22]],[3,.55,[0,.22]],[3,.78,[0,0]],[4,.4,[0,0]],[5,0,[0,-.16]],[5,1,[0,-.1]],[6,.4,[0,.3]],[7,1,[0,.2]]],
+  shift: [[0,0,[0,.24]],[0,.8,[0,.2]],[1,.2,[.42,0]],[1,.86,[.42,0]],[2,.2,[0,-.26]],[2,.95,[0,-.26]],[3,.16,[-.44,-.05]],[3,.55,[-.44,-.05]],[3,.78,[0,0]],[4,.4,[0,0]],[5,0,[0,-.1]],[5,.34,[0,-.08]],[5,.62,[0,-.2]],[5,1,[0,-.12]],[6,.4,[.45,.1]],[6,.8,[.45,.1]],[7,.4,[0,.1]],[7,1,[0,.1]]],
+  shiftM: [[0,0,[0,.22]],[1,.2,[0,.3]],[1,.86,[0,.3]],[2,.2,[0,-.3]],[2,.95,[0,-.3]],[3,.16,[0,.22]],[3,.55,[0,.22]],[3,.78,[0,0]],[4,.4,[0,0]],[5,0,[0,-.16]],[5,1,[0,-.1]],[6,.4,[0,.3]],[7,.4,[0,.24]],[7,1,[0,.36]]],
+  run: [[5,.02,-15],[5,.4,11],[5,.55,19],[7,.45,17],[7,.92,4.6]], runM: [[5,.02,-10],[5,.4,8],[5,.55,14],[7,.45,12],[7,.92,1.3]],
   dim: [[0,0,1],[5,1,1],[6,.3,.6],[7,1,.8]]
 };
 const scenes = $$('.scene').map(el => ({el})); scenes.push({el: $('#share'), flow: 1}, {el: $('#partners'), flow: 1});
@@ -113,10 +114,23 @@ if (matchMedia('(hover:hover)').matches) addEventListener('pointermove', e => { 
 
 const world = (() => { try { return createWorld($('#film')); } catch (e) { console.warn(e); return null; } })();
 
+// The horse follows the scroll at its own pace: it gallops to catch up, slows, then stands.
+const steed = {x: null, yaw: 0, gait: 0, phase: 0, pos: [0, 0, 0], size: 1.5, a: 0};
+function ride(y, dt) {
+  const to = still && prog(5, y) > .5 && prog(7, y) < 0 ? (tall ? 2.2 : 6.5) : track(tall ? K.runM : K.run, y), h = steed, fin = ramp(prog(7, y), .3, .5);
+  if (h.x === null || y < scenes[5].y0 - vh || still) { h.x = to; h.gait = 0; h.yaw = fin > .5 ? Math.PI : 0; }
+  const want = (to - h.x) * 1.5, v = clamp(want, -10, 10); h.x += v * dt;
+  const sp = Math.abs(v); h.gait += (ramp(sp, .15, 3.2) - h.gait) * (1 - Math.exp(-dt * 5)); h.phase += dt * (.5 + sp * .17) * ramp(sp, .05, .6);
+  if (sp > .25) { const a = v > 0 ? 0 : Math.PI; h.yaw += (a - h.yaw) * (1 - Math.exp(-dt * 6)); }
+  else if (fin > .9) h.yaw += (Math.PI - h.yaw) * (1 - Math.exp(-dt * 2.5)); // at the end it rests facing the light
+  h.pos = [h.x, 0, fin > 0 ? (tall ? -5 : -1.5) : -.5]; h.size = tall ? 1.25 : 1.5; h.a = ramp(prog(5, y), 0, .03) * (1 - .5 * ramp(prog(6, y), .1, .5) * (1 - fin)) * (1 + 1.1 * fin);
+}
 function paint(y, t) {
-  const g = n => track(K[n], y), uD = g('draw'), pos = [...g('pos')], tgt = g('tgt');
+  const g = n => track(K[n], y), uD = g('draw'), pos = [...g('pos')], tgt = [...g('tgt')];
   if (tall && y < scenes[4].y0) { const k = 1 + .12 * (1 - ramp(prog(3, y), .55, .8)); pos[0] *= k; pos[2] *= k; }
   if (tall) { const k = ramp(prog(2, y), .05, .35) * (1 - ramp(prog(3, y), 0, .25)); pos[0] *= 1 + .42 * k; pos[2] *= 1 + .42 * k; pos[1] += 2.3 * k; }
+  const chase = ramp(prog(5, y), .0, .1) * (1 - ramp(prog(5, y), .32, .5)); // the camera runs beside the horse
+  pos[0] += steed.x * .62 * chase; tgt[0] += steed.x * .85 * chase;
   pos[0] += mc[0] * .5; pos[1] = Math.max(.15, pos[1] - mc[1] * .25);
   let light = [...g('light')], I = g('I');
   // while drawing, the light is the head of the thread
@@ -130,10 +144,10 @@ function paint(y, t) {
   const off = [...g(tall ? 'shiftM' : 'shift')];
   if (!tall && vh < 480) off[1] += .2 * (1 - ramp(prog(0, y), .6, 1)) - .24 * ramp(prog(4, y), .92, 1) * (1 - ramp(prog(6, y), 0, .4)); // phones held sideways
   const focus = Math.hypot(pos[0] - tgt[0], pos[1] - tgt[1], pos[2] - tgt[2]);
-  world.draw({t, pos, tgt, up: g('up'), light, I, m: [uD, g('m2'), g('m3'), g('m4')], people: g('people'), thread: g('thread'), frame: g('frame'), build, eco: g('eco'), grow: g('grow'), dawn: g('dawn'), halo: g('halo') + idea * write * 1.6, focus, off, dim: g('dim')});
+  world.draw({t, pos, tgt, up: g('up'), light, I, m: [uD, g('m2'), g('m3'), g('m4')], people: g('people'), thread: g('thread'), horse: steed, frame: g('frame'), build, eco: g('eco'), grow: g('grow'), arc: g('arc'), dawn: g('dawn'), halo: g('halo') + idea * write * 1.6, focus, off, dim: g('dim')});
 }
 function labels(q) {
-  [HUB.hasyl, HUB.app, HUB.you].forEach((h, i) => { const n = nodes[i], a = still ? 1 : ramp(q, .14 + i * .1, .24 + i * .1) * (1 - ramp(q, .97, 1.0)); n.style.opacity = a;
+  [HUB.hasyl, HUB.app, HUB.you].forEach((h, i) => { const n = nodes[i], a = still ? 1 : ramp(q, .54 + i * .08, .62 + i * .08) * (1 - ramp(q, .97, 1.0)); n.style.opacity = a;
     if (a > 0 && world) { const p = world.at([h[0], i === 2 ? 1.6 : .3, h[2]]), w = n._w || (n._w = n.offsetWidth); n.style.transform = `translate(${clamp(p.x - w / 2, 8, vw - w - 8).toFixed(1)}px,${(p.y - 66).toFixed(1)}px)`; } });
 }
 function frame(now) {
@@ -149,7 +163,7 @@ function frame(now) {
   worlds(prog(4, cur));
   beats.forEach(b => { const q = prog(b.i, cur), o = ramp(q, b.a, b.a + .1) * (1 - ramp(q, b.b - .1, b.b)); if (o === b.o) return; b.o = o; const out = q > (b.a + b.b) / 2; b.el.style.opacity = o; b.el.style.transform = `translate3d(0,${((1 - o) * (out ? -36 : 36)).toFixed(1)}px,0) scale(${(out ? 1 + (1 - o) * .04 : .97 + o * .03).toFixed(4)})`; b.el.style.pointerEvents = o > .5 ? '' : 'none'; b.el.querySelectorAll('a').forEach(a => a.style.pointerEvents = o > .5 ? 'auto' : 'none'); });
   if (world && !covered) {
-    paint(cur, clock); labels(prog(5, cur));
+    ride(cur, dt); paint(cur, clock); labels(prog(5, cur));
     // step the resolution down if the device cannot keep up
     // (but not when the browser itself caps the frame rate, as iPhone low-power mode does)
     if (tune) { slow += dt; if (++count === 60) { const avg = slow / 60; if (before && avg > before * .92) { world.raise(); tune = false; } else if (avg > .023) { before = avg; tune = world.lower(); } else before = 0; slow = count = 0; } }
@@ -157,13 +171,13 @@ function frame(now) {
   raf = requestAnimationFrame(frame);
 }
 // Still mode: one composed frame per scene, no continuous motion
-const POSE = [0, .6, .5, .44, .3, .8, .5, .8];
+const POSE = [0, .6, .5, .44, .3, .8, .5, .94];
 function paintStill() {
   bar.style.transform = `scaleX(${clamp(scrollY / max)})`;
   if (!world) return;
   let i = 0; scenes.forEach((s, k) => { if (s.el.getBoundingClientRect().top < innerHeight * .5) i = k; });
   const key = [i, vw, innerHeight, ideaTo.toFixed(2)].join(); if (key === lastKey) return; lastKey = key; idea = ideaTo; burst = 0; mc[0] = mc[1] = 0;
-  paint(scenes[i].y0 + POSE[i] * (scenes[i].y1 - scenes[i].y0), 3); labels(i === 5 ? .8 : 0);
+  const py = scenes[i].y0 + POSE[i] * (scenes[i].y1 - scenes[i].y0); ride(py, 0); paint(py, 3); labels(i === 5 ? .8 : 0);
 }
 const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
 addEventListener('scroll', () => { if (still) wake(); }, {passive: true});

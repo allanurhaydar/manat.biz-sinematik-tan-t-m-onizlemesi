@@ -18,6 +18,7 @@ Sonra `http://localhost:8000` adresini açın.
 | `copy.js` | Dört dildeki bütün metinler (tk, en, ru, tr) |
 | `film.js` | Zaman çizelgesi, kamera hareketleri, dil, formlar |
 | `world.js` | 3D dünya: parçacıklar, ışık, zemin, insanlar |
+| `horse.js` | Fotoğraftaki attan üretilen ışık noktaları (ikinci at) |
 | `style.css` | Görünüm |
 
 Türkmence bir metni değiştirirken hem `copy.js` hem `index.html` dosyasını güncelleyin.
