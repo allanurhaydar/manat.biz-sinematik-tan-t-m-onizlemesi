@@ -180,3 +180,9 @@ footer a{text-decoration:none;padding:6px 0}footer a:hover{color:var(--gold)}.en
 .still .scroll::after{animation:none}
 .still #film{transition:opacity .35s}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* MANAT V3 parent identity — retain the compact responsive header. */
+.logo .logo-lockup{display:block;width:auto;height:32px;flex-shrink:0}
+.logo .logo-mark{display:none;width:auto;height:28px;flex-shrink:0}
+@media(min-width:1200px){.logo .logo-lockup{height:36px}}
+@media(max-width:380px){.logo .logo-lockup{display:none}.logo .logo-mark{display:block}}
