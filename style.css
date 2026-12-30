@@ -104,7 +104,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .act{min-height:125svh;padding:22svh var(--g) 14svh;display:grid;align-items:center}
 .act h2{font-size:clamp(38px,5.4vw,84px)}.act h2+p{margin-top:18px;max-width:34em}
 .lead{max-width:34em;color:#ddd7ca}.lead+.scroll{margin-top:22px}
-.firm{min-height:100svh;padding-block:20svh 12svh;background:rgba(7,8,8,.8);outline:0}#vision{background:linear-gradient(transparent,rgba(7,8,8,.8) 24svh)}#ventures{background:linear-gradient(rgba(7,8,8,.8) calc(100% - 24svh),transparent)}#partners{outline:0}
+.firm{min-height:100svh;padding-block:20svh 12svh;background:rgba(7,8,8,.8);outline:0}#vision{background:linear-gradient(transparent,rgba(7,8,8,.8) 24svh)}#about{background:linear-gradient(rgba(7,8,8,.8) calc(100% - 24svh),transparent)}#partners{outline:0}
 .firm>div{width:min(1320px,100%);margin:auto}.firm h2{max-width:13em}
 .how{list-style:none;margin:clamp(48px,11svh,120px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,5vw,84px)}
 .how li{border-top:1px solid rgba(233,207,156,.4);padding-top:26px}.how h3{font-size:clamp(26px,2.5vw,38px)}.how p{margin-top:14px;font-size:clamp(17px,1.25vw,19px);text-wrap:pretty}
@@ -113,6 +113,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .list b{font-weight:500;font-size:clamp(28px,3.6vw,54px);line-height:1.1;letter-spacing:-.025em;color:var(--ink);transition:color .25s}.list em{font-style:normal}
 .list svg{width:28px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .list a:hover{color:var(--ink);padding-left:14px}.list a:hover b{color:var(--gold)}
+.facts{margin:clamp(40px,9svh,100px) 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,84px)}
+.facts div{border-top:1px solid rgba(233,207,156,.4);padding:22px 0 clamp(30px,5svh,52px)}.facts dt{font-size:16px;color:var(--soft)}
+.facts dd{margin:8px 0 0;font-size:clamp(22px,2.3vw,36px);line-height:1.2;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}
+.facts a{display:inline-block;padding:8px 0;margin:-8px 0;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:.25em}.facts a:hover{color:var(--gold)}
 .legal{margin-top:36px;font-size:14px;color:#a09a8d}
 #ideaForm{width:min(620px,100%)}
 #partForm{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,7vw,120px);width:min(1320px,100%);margin:auto;align-items:start}
@@ -156,6 +160,7 @@ footer a{text-decoration:none;padding:6px 0}footer a:hover{color:var(--gold)}.en
   .lock{margin-bottom:12px}.beat p{margin-top:12px}.go{margin-top:18px}
   .nodes span{font-size:15px}
   footer{padding-top:52svh}footer nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}footer li{line-height:1.35}
+  .facts{grid-template-columns:minmax(0,1fr)}.facts div{padding:16px 0 24px}
   .how{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:44px}.firm{padding-block:16svh 8svh}
   .list a{grid-template-columns:minmax(0,1fr) 28px;gap:4px 16px}.list b{grid-column:1}.list span,.list em{grid-column:1;font-size:16px}.list em{color:var(--gold);font-size:15px}.list svg{grid-area:1/2/4/3}
   #partForm{grid-template-columns:minmax(0,1fr)}.end{margin-left:0}

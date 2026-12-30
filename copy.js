@@ -41,7 +41,8 @@ tk: {
   g3:'Indiki taslama',
   gs3:'Siziň pikiriňiz bolup biler',
   ga:'Paýlaşyň',
-  legal:'Bu sahypa diňe maglumat üçindir we maýa goýum teklibi däldir.'
+  legal:'Bu sahypa diňe maglumat üçindir we maýa goýum teklibi däldir.',
+  n4:'Biz barada', b0:'2024-nji ýyldan bäri geljegi gurýarys.', b1:'Esaslandyryjy', b2:'Esaslandyrylan ýyly', b3:'Geografiýa', bt3:'Köp ýurtda hyzmat berýäris', b4:'E-poçta'
 },
 en: {
   title:'MANAT — innovation and investment', skip:'Skip the story', langLabel:'Language', motionOff:'Pause motion', motionOn:'Play motion',
@@ -84,7 +85,8 @@ en: {
   g3:'The next venture',
   gs3:'It could be your idea',
   ga:'Share it',
-  legal:'This page is for information only and is not an investment offer.'
+  legal:'This page is for information only and is not an investment offer.',
+  n4:'About', b0:'Building the future since 2024.', b1:'Founder', b2:'Founded', b3:'Reach', bt3:'We serve clients in many countries', b4:'Email'
 },
 ru: {
   title:'MANAT — инновации и инвестиции', skip:'Пропустить историю', langLabel:'Язык', motionOff:'Остановить движение', motionOn:'Включить движение',
@@ -127,7 +129,8 @@ ru: {
   g3:'Следующий проект',
   gs3:'Им может стать ваша идея',
   ga:'Поделиться',
-  legal:'Эта страница носит информационный характер и не является инвестиционным предложением.'
+  legal:'Эта страница носит информационный характер и не является инвестиционным предложением.',
+  n4:'О нас', b0:'Строим будущее с 2024 года.', b1:'Основатель', b2:'Год основания', b3:'География', bt3:'Работаем во многих странах', b4:'Эл. почта'
 },
 tr: {
   title:'MANAT — inovasyon ve yatırım', skip:'Hikâyeyi geç', langLabel:'Dil', motionOff:'Hareketi durdur', motionOn:'Hareketi başlat',
@@ -170,5 +173,6 @@ tr: {
   g3:'Sıradaki girişim',
   gs3:'Senin fikrin olabilir',
   ga:'Paylaş',
-  legal:'Bu sayfa yalnızca bilgi amaçlıdır, yatırım teklifi değildir.'
+  legal:'Bu sayfa yalnızca bilgi amaçlıdır, yatırım teklifi değildir.',
+  n4:'Hakkımızda', b0:'2024’ten beri geleceği kuruyoruz.', b1:'Kurucu', b2:'Kuruluş yılı', b3:'Hizmet alanı', bt3:'Birçok ülkede hizmet veriyoruz', b4:'E-posta'
 }};
