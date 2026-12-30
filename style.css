@@ -87,7 +87,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .go{display:inline-flex;align-items:center;min-height:48px;margin-top:26px;padding:0 24px;border-radius:99px;background:var(--gold);color:#17130a;font-weight:500;font-size:16px;text-decoration:none;transition:background .2s}
 .go:hover{background:#fff}
 .app{background:var(--appbg)}
-.app .lock svg{stroke:var(--app)}.app .go{background:var(--app);color:#0e1713}
+.lock.hil{gap:12px}.lock.hil>span{display:grid;gap:.3em}.lock.hil .rose{width:2em}.lock.hil .ring{stroke:var(--gold);stroke-width:2.4}.lock.hil .core{fill:var(--gold);stroke:none}
+.lock.hil .word{width:auto;height:.95em;display:block;fill:var(--ink);stroke:none}.lock.hil small{font-size:.36em;font-weight:600;letter-spacing:.13em;line-height:1;opacity:.76}
+.list b small{font-size:.5em;font-weight:400;letter-spacing:0;color:var(--soft)}.app .go{background:var(--app);color:#0e1713}
 /* cut out of their photographs and lit for the night of the film, so the 3D scene shows around them */
 .half{position:absolute;bottom:0;height:86svh;aspect-ratio:1.07;will-change:transform,opacity}
 .half.a{right:calc(50% + 5vw)}.half.b{left:calc(50% + 5vw)}

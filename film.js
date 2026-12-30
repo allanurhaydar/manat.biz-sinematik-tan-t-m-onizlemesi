@@ -14,7 +14,7 @@ function setLang(l) {
   $$('[data-l]').forEach(e => e.setAttribute('aria-label', T[e.dataset.l]));
   $$('[data-p]').forEach(e => e.placeholder = T[e.dataset.p]);
   $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
-  $('#shot').src = `img/app-${lang}.webp`;
+  $('#shot').src = `img/hil-${lang}.webp`;
   $$('.out').forEach(o => { if (!o.hidden) o.make(); });
   $$('.err').forEach(e => e.textContent = '');
   motionLabel(); if (world) measure();
