@@ -8,6 +8,7 @@ let lang = 'tk', T = COPY.tk;
 const keep = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
 function setLang(l) {
   lang = COPY[l] ? l : 'tk'; T = COPY[lang]; root.lang = lang;
+  document.title = T.title;
   $$('[data-t]').forEach(e => e.textContent = T[e.dataset.t]);
   $$('[data-a]').forEach(e => e.alt = T[e.dataset.a]);
   $$('[data-l]').forEach(e => e.setAttribute('aria-label', T[e.dataset.l]));
@@ -56,10 +57,10 @@ const K = {
 };
 const scenes = $$('.scene').map(el => ({el})); scenes.push({el: $('#share'), flow: 1}, {el: $('#partners'), flow: 1});
 const beats = $$('.beat').map(el => { const [a, b] = el.dataset.b.split(' ').map(Number); return {el, a, b, i: scenes.findIndex(s => s.el.contains(el))}; });
-let vh = 1, vw = 1, max = 1, tall = false;
+let flow = 1e9, vh = 1, vw = 1, max = 1, tall = false;
 function measure() {
   vh = $('.stage').clientHeight || innerHeight; if (still) vh = innerHeight; vw = root.clientWidth; tall = vw <= 760 || vw <= innerHeight;
-  const y = scrollY; max = Math.max(1, root.scrollHeight - innerHeight);
+  const y = scrollY; flow = $('#vision').getBoundingClientRect().top + y; max = Math.max(1, root.scrollHeight - innerHeight);
   scenes.forEach((s, i) => { const r = s.el.getBoundingClientRect(), t = r.top + y; s.y0 = s.flow ? t - vh : t; s.y1 = i === scenes.length - 1 ? max : t + r.height - vh; if (s.y1 <= s.y0) s.y1 = s.y0 + 1; });
   world?.resize(); wake();
 }
@@ -79,7 +80,7 @@ const hasyl = $('#hasyl'), app = $('#app'), duo = $('#duo'), horse = $('.horse')
 const show = (el, v) => { if (el._v !== v) { el._v = v; el.style.visibility = v ? 'visible' : 'hidden'; } };
 let covered = false, docked = false;
 // where the page scrolls as text, the menu gets a solid ground so nothing reads through it
-const dock = () => { const v = still ? scrollY > 10 : cur > scenes[6].y0 + vh * .5 && scrollY < max - 2; if (v !== docked) root.classList.toggle('docked', docked = v); };
+const dock = () => { const v = still ? scrollY > 10 : cur > flow - 72 && scrollY < max - 2; if (v !== docked) root.classList.toggle('docked', docked = v); };
 function worlds(q) {
   const diag = Math.hypot(vw, vh) * .72, cx = vw / 2, cy = vh / 2;
   const inH = q > 0 && q < .575, inD = q > .53 && q < .735, inA = q > .655 && q < .995;
@@ -150,7 +151,7 @@ function paint(y, t) {
   const off = [...g(tall ? 'shiftM' : 'shift')];
   if (!tall && vh < 480) off[1] += .2 * (1 - ramp(prog(0, y), .6, 1)) - .24 * ramp(prog(4, y), .92, 1) * (1 - ramp(prog(6, y), 0, .4)); // phones held sideways
   // on short screens the closing words sit higher, so the horse and the light move up to stay clear of them
-  off[1] += ramp(prog(7, y), .3, .9) * (tall ? Math.max(0, 430 / vh - .51) * 2 : vh < 480 ? .34 : 0);
+  off[1] += ramp(prog(7, y), .3, .9) * (tall ? Math.max(0, 510 / vh - .51) * 2 : vh < 480 ? .46 : 0);
   const focus = Math.hypot(pos[0] - tgt[0], pos[1] - tgt[1], pos[2] - tgt[2]);
   world.draw({t, pos, tgt, up: g('up'), light, I, m: [uD, g('m2'), g('m3'), g('m4')], people: g('people'), thread: g('thread'), horse: steed, frame: g('frame'), build, eco: g('eco'), grow: g('grow'), arc: g('arc'), dawn: g('dawn'), halo: g('halo') + idea * write * 1.6, focus, off, dim: g('dim')});
 }
@@ -198,7 +199,7 @@ $('#film').addEventListener('webglcontextlost', e => { e.preventDefault(); }); $
 
 // keyboard users who tab to a link inside a scene are taken to the moment it is visible
 beats.forEach(b => b.el.addEventListener('focusin', e => { if (!still && (b.o ?? 1) < .5 && e.target.matches(':focus-visible')) { const s = scenes[b.i]; scrollTo(0, s.y0 + (b.a + b.b) / 2 * (s.y1 - s.y0)); } }));
-$$('a[href="#share"]').forEach(a => a.onclick = e => { e.preventDefault(); $('#share').scrollIntoView(); if (Math.abs(cur - scrollY) > vh * 3) cur = scrollY - Math.sign(scrollY - cur) * vh; $('#idea').focus({preventScroll: true}); });
+$$('a[href^="#"]:not([href="#top"])').forEach(a => a.onclick = e => { const to = $(a.getAttribute('href')); e.preventDefault(); to.scrollIntoView(); if (Math.abs(cur - scrollY) > vh * 3) cur = scrollY - Math.sign(scrollY - cur) * vh; (to.id === 'share' ? $('#idea') : to).focus({preventScroll: true}); });
 $$('a[href="#top"]').forEach(a => a.onclick = e => { e.preventDefault(); scrollTo(0, 0); cur = Math.min(cur, vh); });
 
 // ---- messages: prepared here, sent by the visitor -----------------------------------
